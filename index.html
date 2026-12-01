@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tablero de Misiones del Gremio</title>
     <!-- Fuente Cinzel para la estética de gremio/expediente -->
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="tablero.CSS">
     <link rel="stylesheet" href="papeles.CSS">
     <link rel="stylesheet" href="modal.CSS">
@@ -20,8 +20,10 @@
 
         <div class="madera-container">
             <div class="madera-box">
-                <div class="madera-box-header">
-                    <h3 class="madera-box-title">Encargos Disponibles</h3>
+                <!-- Pestañas de navegación -->
+                <div class="madera-box-header tabs-header">
+                    <button class="tab-btn active" id="tab-disponibles">Encargos Disponibles</button>
+                    <button class="tab-btn" id="tab-completadas">Misiones Completadas (<span id="contador-completadas">0</span>)</button>
                 </div>
 
                 <div class="madera-box-content">
@@ -33,11 +35,14 @@
         </div> 
     </div> 
 
-    <!-- Ventana emergente (adaptada de tu laritmia-modal) -->
+    <!-- Ventana emergente -->
     <div class="mision-modal" id="mision-modal">
         <div class="mision-paper">
             <!-- Chincheta / Sello superior -->
             <div class="mision-pin"></div>
+
+            <!-- Sello de tinta animado -->
+            <div class="sello-completada" id="sello-completada">COMPLETADA</div>
 
             <p class="mision-file" id="modal-codigo">ENCARGO Nº 0001</p>
             <p class="mision-category" id="modal-rango">RANGO C</p>
@@ -56,11 +61,13 @@
             </div>
 
             <div class="mision-actions">
+                <button class="mision-complete-btn" id="btn-completar">Completar Misión</button>
                 <button class="mision-close" id="btn-cerrar">Cerrar pergamino</button>
             </div>
         </div>
     </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="misiones.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="misiones.JS"></script>
 </body>
 </html>
